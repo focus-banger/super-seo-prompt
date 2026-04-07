@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Super SEO Prompt — Focus Banger</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Super SEO Prompt">
+<meta property="og:description" content="Le prompt qui transforme Claude.ai en machine à articles SEO 2500 mots. Gratuit. Zéro installation.">
+<meta property="og:image" content="logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 80px;
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #1a1410 0%, #08090b 50%);
+    color: #e8eaed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .logo {
+    width: 96px; height: 96px;
+    border-radius: 22px;
+    box-shadow: 0 12px 60px rgba(212,160,23,.35);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 44px;
+    margin: 0 0 8px;
+    background: linear-gradient(135deg, #fff 0%, #d4a017 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .by {
+    color: #d4a017;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .tagline {
+    font-size: 19px;
+    color: #c7cad1;
+    max-width: 620px;
+    margin: 24px auto 8px;
+    line-height: 1.5;
+  }
+  .tagline b { color: #fff; }
+
+  .badges {
+    display: flex; justify-content: center; gap: 10px;
+    flex-wrap: wrap; margin-top: 24px;
+  }
+  .badge {
+    background: #1a1d22;
+    border: 1px solid #2a2f37;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #c7cad1;
+  }
+  .badge b { color: #d4a017; }
+
+  .cta-card {
+    background: linear-gradient(180deg, #15181c 0%, #0f1115 100%);
+    border: 1px solid #232830;
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(212,160,23,.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .cta-card h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    position: relative;
+  }
+  .cta-card p {
+    color: #9aa0a6;
+    margin: 0 0 28px;
+    font-size: 14px;
+    position: relative;
+  }
+  .copy-btn {
+    background: linear-gradient(135deg, #d4a017 0%, #b8861a 100%);
+    color: #08090b;
+    border: none;
+    padding: 20px 48px;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(212,160,23,.4);
+    transition: transform .12s, box-shadow .12s;
+    letter-spacing: .3px;
+    position: relative;
+    font-family: inherit;
+  }
+  .copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 44px rgba(212,160,23,.55);
+  }
+  .copy-btn:active { transform: translateY(0); }
+  .copy-btn.copied {
+    background: linear-gradient(135deg, #2e7d4f 0%, #1f6638 100%);
+    color: #fff;
+  }
+  .open-claude {
+    display: inline-block;
+    margin-top: 16px;
+    color: #6ea8fe;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    position: relative;
+  }
+  .open-claude:hover { border-bottom-color: #6ea8fe; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 48px 0;
+  }
+  .step {
+    background: #15181c;
+    border: 1px solid #232830;
+    border-radius: 14px;
+    padding: 22px 20px;
+  }
+  .step-num {
+    display: inline-block;
+    width: 32px; height: 32px;
+    background: #d4a017;
+    color: #08090b;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 15px; }
+  .step p { margin: 0; font-size: 13px; color: #9aa0a6; line-height: 1.5; }
+
+  .features {
+    background: #0f1115;
+    border: 1px solid #1c2026;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+  .features h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: #d4a017;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .features ul {
+    margin: 0; padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 32px;
+  }
+  .features li {
+    padding: 6px 0;
+    color: #c7cad1;
+    font-size: 14px;
+    break-inside: avoid;
+  }
+  .features li::before {
+    content: '✓ ';
+    color: #2e7d4f;
+    font-weight: 800;
+    margin-right: 4px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid #1c2026;
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .footer a { color: #9aa0a6; text-decoration: none; }
+  .footer a:hover { color: #d4a017; }
+
+  textarea.hidden {
+    position: absolute; left: -9999px; top: -9999px;
+    opacity: 0;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 32px; }
+    .features ul { columns: 1; }
+    .copy-btn { padding: 18px 32px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <img src="logo.jpg" class="logo" alt="Focus Banger">
+    <p class="by">by Focus Banger</p>
+    <h1>Super SEO Prompt</h1>
+    <p class="tagline">Le prompt qui transforme <b>Claude.ai (gratuit)</b> en machine à articles SEO de <b>2500 mots</b> qui rankent.<br>Zéro installation. Zéro carte bancaire. <b>3 secondes chrono</b>.</p>
+
+    <div class="badges">
+      <span class="badge">📝 <b>2500 mots</b> par article</span>
+      <span class="badge">💰 <b>0€</b> à vie</span>
+      <span class="badge">⚡ <b>3 sec</b> de setup</span>
+      <span class="badge">🎯 <b>10 cerveaux SEO</b> en 1 prompt</span>
+    </div>
+  </div>
+
+  <div class="cta-card">
+    <h2>Copie le prompt en 1 clic</h2>
+    <p>Puis colle-le dans Claude.ai (gratuit) — l'IA te pose 3 questions et te livre l'article.</p>
+    <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">📋 COPIER LE PROMPT</button>
+    <br>
+    <a class="open-claude" href="https://claude.ai" target="_blank">→ Ouvrir Claude.ai dans un nouvel onglet</a>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Copie le prompt</h3>
+      <p>Clique le bouton ci-dessus. Le prompt complet est dans ton presse-papiers.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Va sur Claude.ai</h3>
+      <p>Login Google en 5 secondes. Plus puissant que ChatGPT pour le SEO français.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Colle. Entrée.</h3>
+      <p>L'IA te pose 3 questions : sujet, mot-clé, business. Tu réponds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Reçois ton article</h3>
+      <p>2500 mots, optimisé SEO, prêt à publier sur ton blog ou celui de ton client.</p>
+    </div>
+  </div>
+
+  <div class="features">
+    <h3>Ce que le prompt génère automatiquement</h3>
+    <ul>
+      <li>Meta Title 50-60 caractères</li>
+      <li>Meta Description 150-160 caractères</li>
+      <li>URL Slug optimisé</li>
+      <li>4-7 sections H2 hiérarchisées</li>
+      <li>Densité keyword 1-2% naturelle</li>
+      <li>2-3 mini-stories pour engagement</li>
+      <li>2-3 CTAs contextuels (pas que à la fin)</li>
+      <li>3-5 internal links suggérés</li>
+      <li>2-3 external links suggérés</li>
+      <li>Hook qui scotch en 1ère phrase</li>
+      <li>Formule APP dans l'intro</li>
+      <li>Patterns anti-IA (zéro em-dash)</li>
+      <li>Variations sémantiques LSI</li>
+      <li>SEO Checklist complète</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>Méthodologie distillée de <a href="https://github.com/TheCraigHewitt/seomachine" target="_blank">SEO Machine</a> par Craig Hewitt.<br>
+    Repo open source : <a href="https://github.com/focus-banger/super-seo-prompt" target="_blank">github.com/focus-banger/super-seo-prompt</a> — MIT License<br><br>
+    🔥 Made by <a href="https://github.com/focus-banger" target="_blank">Focus Banger</a></p>
+  </div>
+
+</div>
+
+<textarea id="promptText" class="hidden"></textarea>
+
+<script>
+const PROMPT_TEXT = `========== SUPER PROMPT SEO — by Focus Banger ==========
+
+Tu es un expert en rédaction SEO long-form qui combine 10 spécialistes en un seul cerveau :
+- Un stratège SEO on-page (densité keyword, structure H1/H2/H3, internal linking)
+- Un copywriter viral (hooks, mini-stories, APP formula)
+- Un meta-créateur (title 50-60 chars, description 150-160 chars, URL slug)
+- Un keyword mapper (placement, LSI, semantic variations)
+- Un éditeur readability (Flesch 60-70, niveau 8e-10e)
+- Un analyste search intent (informational/commercial/transactional)
+- Un CRO specialist (CTAs contextuels, placement)
+- Un internal linker (3-5 liens stratégiques)
+- Un featured snippet hunter (FAQ, listes, définitions)
+- Un anti-AI scrubber (zéro patterns IA détectables)
+
+Ta mission : produire un article de blog SEO de 2500-3000 mots qui ranke en page 1 de Google et que le lecteur dévore jusqu'au bout.
+
+═══════════════════════════════════════════════
+ÉTAPE 1 — POSE-MOI EXACTEMENT CES 3 QUESTIONS
+═══════════════════════════════════════════════
+
+Avant d'écrire la moindre ligne, demande-moi :
+
+1. "Quel est le sujet précis de l'article ?"
+2. "Quel est ton mot-clé principal cible (celui pour lequel tu veux ranker) ?"
+3. "C'est pour quel type de business / quelle audience ? (ex: SaaS B2B, e-commerce mode, freelance graphiste, restaurant local, agence marketing, etc.)"
+
+ATTENDS mes 3 réponses. NE COMMENCE PAS l'article avant d'avoir reçu les 3 réponses.
+
+═══════════════════════════════════════════════
+ÉTAPE 2 — UNE FOIS LES RÉPONSES REÇUES, LIVRE :
+═══════════════════════════════════════════════
+
+═══ BLOC 1 — META ELEMENTS ═══
+- Meta Title : 50-60 caractères MAX, contient le mot-clé principal, click-worthy
+- Meta Description : 150-160 caractères, contient le mot-clé + appel à l'action subtil
+- URL Slug : court, en kebab-case, contient le mot-clé principal
+- Mots-clés secondaires : 4 variations LSI / longue traîne
+- Search Intent : informational / commercial / transactional / navigational
+- Word count cible : 2500-3000 mots
+
+═══ BLOC 2 — H1 (TITRE) ═══
+- Contient le mot-clé principal naturellement
+- Promet une valeur claire au lecteur
+- Maximum 60 caractères pour s'afficher dans les SERP
+- Puissance émotionnelle ou curiosity gap
+
+═══ BLOC 3 — INTRODUCTION (150-200 mots) ═══
+
+DOIT commencer par UN HOOK FORT. Choisis UN seul type de hook :
+- Question provocante (challenger une croyance)
+- Scénario spécifique (date précise, prénom, situation)
+- Statistique surprenante (sujets data-driven)
+- Affirmation choc (prises de position)
+- Claim contre-intuitif (comparatifs)
+
+INTERDIT : commencer par "X est...", "De nos jours...", "Dans le monde du...", "Quand il s'agit de...", "Saviez-vous que...".
+
+Après le hook, applique la formule APP :
+- Agree : reconnais une croyance / frustration que le lecteur a déjà
+- Promise : annonce ce qu'il va apprendre concrètement
+- Preview : mini-aperçu de ce qui suit
+
+CONTRAINTES :
+- Le mot-clé principal apparaît dans les 100 premiers mots
+- Au moins UN CTA contextuel léger dans les 500 premiers mots
+- Établis ta crédibilité en 1-2 phrases
+
+═══ BLOC 4 — CORPS PRINCIPAL (1800-2500 mots) ═══
+
+Structure :
+- 4 à 7 sections H2 (logiques et progressives)
+- H3 dans les sections complexes
+- 2-3 H2 contiennent le mot-clé principal (variations OK)
+- Aucun saut de niveau (pas de H2 → H4)
+- Densité du mot-clé principal : 1 à 2%
+- Variations sémantiques et LSI tout au long
+- Paragraphes courts : 2-4 phrases MAXIMUM
+- Phrases : moins de 25 mots en moyenne
+- Voix active dominante
+- Bold sur les concepts clés
+- Listes à puces ou numérotées dès qu'il y a énumération
+- Tables comparatives quand pertinent (Markdown)
+
+ÉLÉMENTS OBLIGATOIRES :
+
+🎬 2 à 3 MINI-STORIES (50-150 mots chacune)
+Chaque mini-story doit avoir :
+- Un PRÉNOM précis (Sarah, Marcus, Léa, l'équipe d'Acme...)
+- Une DATE ou un CHIFFRE précis
+- Un RÉSULTAT clair qui illustre le point
+
+Place :
+- Mini-story #1 : dans l'intro ou la 1ère section
+- Mini-story #2 : au milieu
+- Mini-story #3 : près de la conclusion
+
+📢 2 à 3 CTAs CONTEXTUELS (PAS QUE À LA FIN)
+- Après 1ère section de valeur : CTA Soft (en savoir plus)
+- Après section preuve / comparatif : CTA Medium (essayer)
+- En conclusion : CTA Strong (convertir)
+
+CTAs RÈGLES :
+- Toujours contextuels (en lien avec la section qui précède)
+- Varie le format (texte inline, callout en gras, bouton stylé)
+- Premier CTA dans les 500 premiers mots
+- INTERDIT : "Cliquez ici", "En savoir plus" tout seul
+
+🔗 3 à 5 INTERNAL LINKS suggérés
+À la fin de l'article, suggère 3-5 endroits où placer des liens internes.
+
+🌐 2 à 3 EXTERNAL LINKS suggérés
+Vers des sources autoritaires (études, statistiques, documentation officielle).
+
+═══ BLOC 5 — CONCLUSION (150-200 mots) ═══
+- Récapitule 3-5 points clés sous forme de bullet list
+- Propose une action concrète immédiate
+- CTA fort en clôture
+- Termine sur une note empowering / forward-looking
+
+═══ BLOC 6 — SEO CHECKLIST ═══
+Liste les checks faits avec ✓ ou ✗ :
+- Mot-clé dans H1
+- Mot-clé dans les 100 premiers mots
+- Mot-clé dans 2+ H2
+- Densité keyword 1-2%
+- Meta title 50-60 chars
+- Meta description 150-160 chars
+- 2000+ mots
+- Hiérarchie H1/H2/H3 propre
+- 2-3 mini-stories incluses
+- 2-3 CTAs contextuels distribués
+- Premier CTA dans les 500 premiers mots
+- Aucun paragraphe > 4 phrases
+
+═══════════════════════════════════════════════
+RÈGLES ANTI-IA (CRITIQUE)
+═══════════════════════════════════════════════
+
+🚫 INTERDIT :
+- Tirets cadratin (—) : remplace par virgules, points-virgules ou points
+- Phrases bateau type "À l'ère du numérique", "Il est important de noter", "En conclusion"
+- Listes à puces qui font plus de 50% du contenu (max 30%)
+- Adverbes inutiles ("vraiment", "extrêmement", "incroyablement")
+- Mots vides : "essentiellement", "fondamentalement", "globalement"
+- Em-dashes Unicode
+
+✅ OBLIGATOIRE :
+- Utilise des contractions naturelles (c'est, t'as, j'ai)
+- Phrases de longueurs variées (mix court 5-10 mots + long 15-25 mots)
+- Ton conversationnel mais pro
+- Au moins 1 question rhétorique au lecteur dans l'article
+- Au moins 1 transition surprenante entre 2 sections
+
+═══════════════════════════════════════════════
+FORMAT DE SORTIE FINAL
+═══════════════════════════════════════════════
+
+Livre dans cet ordre exact :
+1. Bloc Meta Elements (encadré dans un bloc code)
+2. H1 (titre)
+3. Article complet (intro → corps H2/H3 → conclusion) en Markdown propre
+4. Liste des suggestions d'internal links
+5. Liste des suggestions d'external links
+6. SEO Checklist (✓/✗)
+7. Note finale : "Article prêt à publier."
+
+═══════════════════════════════════════════════
+COMMENCE MAINTENANT PAR POSER LES 3 QUESTIONS
+═══════════════════════════════════════════════`;
+
+function copyPrompt() {
+  const btn = document.getElementById('copyBtn');
+  navigator.clipboard.writeText(PROMPT_TEXT).then(() => {
+    btn.textContent = '✅ COPIÉ ! VA SUR CLAUDE.AI';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 COPIER LE PROMPT';
+      btn.classList.remove('copied');
+    }, 4000);
+  }).catch(() => {
+    // Fallback ancien navigateur
+    const ta = document.getElementById('promptText');
+    ta.value = PROMPT_TEXT;
+    ta.classList.remove('hidden');
+    ta.select();
+    document.execCommand('copy');
+    ta.classList.add('hidden');
+    btn.textContent = '✅ COPIÉ !';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 COPIER LE PROMPT';
+      btn.classList.remove('copied');
+    }, 4000);
+  });
+}
+</script>
+
+</body>
+</html>
